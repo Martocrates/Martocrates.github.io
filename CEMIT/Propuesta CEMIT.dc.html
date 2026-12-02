@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="./doc-page.js"></script>
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#000;-webkit-font-smoothing:antialiased}
+a{color:#131C66}
+a:hover{color:#2EB7A5}
+h1,h2,h3,p{margin:0}
+</style>
+</helmet>
+<doc-page size="letter" margin="0.75in" style="font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+  <div style="display:flex;flex-direction:column;gap:8px;padding-bottom:24px;border-bottom:3px solid #4BD3C0;margin-bottom:28px">
+    <span style="font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#2EB7A5">Propuesta de servicios · Sitio web institucional</span>
+    <h1 style="font-size:34px;line-height:1.1;font-weight:800;color:#131C66;letter-spacing:-0.02em">Sitio web para CEMIT · Centro Médico Integral</h1>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 28px;font-size:13px;color:#2B2F45;margin-top:6px">
+      <span style="flex:none"><strong>Preparado por:</strong> [Tu nombre / estudio]</span>
+      <span style="flex:none"><strong>Fecha:</strong> 1 de diciembre de 2026</span>
+      <span style="flex:none"><strong>Vigencia:</strong> 30 días</span>
+    </div>
+  </div>
+
+  <h2 style="font-size:20px;font-weight:800;color:#131C66;margin:0 0 10px">1. Objetivo</h2>
+  <p style="font-size:14.5px;line-height:1.65;margin-bottom:12px">Crear un sitio web institucional que transmita confianza y profesionalismo, y que permita a cualquier paciente conocer la clínica, consultar sus servicios, identificar a sus especialistas y contactar a recepción por WhatsApp, sin navegar por múltiples páginas ni llenar formularios.</p>
+  <p style="font-size:14.5px;line-height:1.65;margin-bottom:28px">El sitio se construye como una sola página con navegación directa a cada sección, adaptada a computadora, tablet y celular.</p>
+
+  <h2 style="font-size:20px;font-weight:800;color:#131C66;margin:0 0 10px">2. Qué incluye</h2>
+  <ul style="font-size:14.5px;line-height:1.65;padding-left:20px;margin:0 0 28px;display:flex;flex-direction:column;gap:4px">
+    <li>Diseño visual a la medida con la identidad de CEMIT.</li>
+    <li>Secciones: Inicio, Conócenos, Servicios (5), Especialistas por servicio con carrusel, Recepción y Contacto.</li>
+    <li>Botones de WhatsApp con mensaje prellenado en encabezado, recepción, contacto y botón flotante.</li>
+    <li>Diseño responsivo para computadora, tablet y celular.</li>
+    <li>Enlace al Aviso de Privacidad en el pie de página.</li>
+    <li>Ubicación con enlace a Google Maps.</li>
+    <li>SEO básico: título, descripción, vista previa al compartir en redes y registro en Google Search Console.</li>
+    <li>Certificado de seguridad SSL (https) sin costo.</li>
+    <li>Publicación en el dominio del cliente.</li>
+  </ul>
+
+  <h2 style="font-size:20px;font-weight:800;color:#131C66;margin:0 0 10px">3. Infraestructura propuesta</h2>
+  <p style="font-size:14.5px;line-height:1.65;margin-bottom:14px">El sitio es estático: no usa base de datos ni servidor propio. Eso lo hace rápido, menos vulnerable a ataques y prácticamente sin costo de operación. No se requiere contratar un VPS ni un hosting tradicional.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5;margin-bottom:14px">
+    <thead>
+      <tr style="background:#131C66;color:#FFFFFF;text-align:left">
+        <th style="padding:10px 12px;font-weight:700">Componente</th>
+        <th style="padding:10px 12px;font-weight:700">Servicio</th>
+        <th style="padding:10px 12px;font-weight:700">Costo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">Dominio</td><td style="padding:10px 12px">cemit.mx o cemit.com.mx, registrado a nombre del cliente</td><td style="padding:10px 12px">Pago anual del cliente al registrador</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">Código del sitio</td><td style="padding:10px 12px">Repositorio en GitHub a nombre de CEMIT</td><td style="padding:10px 12px">$0</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">Hosting + SSL</td><td style="padding:10px 12px">Cloudflare Pages (plan gratuito)</td><td style="padding:10px 12px">$0</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">Panel de edición</td><td style="padding:10px 12px">Pages CMS (código abierto, plan gratuito)</td><td style="padding:10px 12px">$0</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">Correo institucional</td><td style="padding:10px 12px">Opcional: Google Workspace o Zoho Mail</td><td style="padding:10px 12px">Según proveedor</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13.5px;line-height:1.6;color:#2B2F45;margin-bottom:28px"><strong style="color:#131C66">Propiedad:</strong> el dominio, el repositorio y las cuentas quedan a nombre de CEMIT, con un correo de la clínica. El proveedor participa como colaborador, por lo que el cliente conserva el control total aunque cambie de proveedor en el futuro.</p>
+
+  <h2 style="font-size:20px;font-weight:800;color:#131C66;margin:0 0 10px">4. Cómo se editará el contenido</h2>
+  <p style="font-size:14.5px;line-height:1.65;margin-bottom:12px">El personal de CEMIT podrá actualizar textos, fotografías, especialistas y horarios desde un panel web sencillo, sin conocimientos técnicos. Se ingresa con una invitación por correo, no se necesita cuenta de GitHub, y los cambios se publican en el sitio en uno o dos minutos.</p>
+  <p style="font-size:14.5px;line-height:1.65;margin-bottom:28px">Se incluye una capacitación en línea de 30 minutos y una guía breve de uso.</p>
+
+  <h2 style="font-size:20px;font-weight:800;color:#131C66;margin:0 0 10px">5. Paquetes e inversión</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5;margin-bottom:10px">
+    <thead>
+      <tr style="background:#131C66;color:#FFFFFF;text-align:left">
+        <th style="padding:10px 12px;font-weight:700">Paquete</th>
+        <th style="padding:10px 12px;font-weight:700">Incluye</th>
+        <th style="padding:10px 12px;font-weight:700;text-align:right">Inversión</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:12px;font-weight:700;color:#131C66;vertical-align:top">Básico</td><td style="padding:12px">Diseño, desarrollo y publicación del sitio. Los cambios posteriores los realiza el proveedor bajo cotización.</td><td style="padding:12px;text-align:right;font-weight:700;white-space:nowrap;vertical-align:top">$4,000 MXN</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF;background:#E8F8F5"><td style="padding:12px;font-weight:700;color:#131C66;vertical-align:top">Autogestionable<br><span style="font-size:11.5px;font-weight:700;color:#13756A;text-transform:uppercase;letter-spacing:0.06em">Recomendado</span></td><td style="padding:12px">Todo lo del Básico, más panel de edición (Pages CMS), capacitación de 30 min y guía de uso.</td><td style="padding:12px;text-align:right;font-weight:700;white-space:nowrap;vertical-align:top">$6,000 MXN</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:12px;font-weight:700;color:#131C66;vertical-align:top">Mantenimiento<br><span style="font-size:12px;font-weight:500;color:#2B2F45">opcional</span></td><td style="padding:12px">Hasta 2 cambios de contenido al mes, revisión del funcionamiento, renovación del dominio y soporte por WhatsApp.</td><td style="padding:12px;text-align:right;font-weight:700;white-space:nowrap;vertical-align:top">$550 MXN / mes</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;line-height:1.6;color:#2B2F45;margin-bottom:28px">Precios más IVA, en caso de requerir factura. El costo del dominio no está incluido y se paga directamente al registrador. Forma de pago estándar: 50% de anticipo para iniciar y 50% contra entrega.</p>
+  <h3 style="font-size:16px;font-weight:700;color:#131C66;margin:0 0 10px">Planes de pago opcionales</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5;margin-bottom:10px">
+    <thead>
+      <tr style="background:#131C66;color:#FFFFFF;text-align:left">
+        <th style="padding:10px 12px;font-weight:700">Plan</th>
+        <th style="padding:10px 12px;font-weight:700;text-align:right">Básico</th>
+        <th style="padding:10px 12px;font-weight:700;text-align:right">Autogestionable</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">Pago único</td><td style="padding:10px 12px;text-align:right">$4,000</td><td style="padding:10px 12px;text-align:right">$6,000</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">2 pagos (anticipo y entrega)</td><td style="padding:10px 12px;text-align:right">2 × $2,000</td><td style="padding:10px 12px;text-align:right">2 × $3,000</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">3 pagos mensuales</td><td style="padding:10px 12px;text-align:right">3 × $1,400</td><td style="padding:10px 12px;text-align:right">3 × $2,100</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">6 pagos mensuales</td><td style="padding:10px 12px;text-align:right">6 × $725</td><td style="padding:10px 12px;text-align:right">6 × $1,075</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;line-height:1.6;color:#2B2F45;margin-bottom:28px">En los planes a meses, el primer pago se realiza al iniciar el proyecto. El sitio se publica al cubrir el segundo pago. El dominio permanece a nombre del cliente en todo momento.</p>
+
+  <h2 style="font-size:20px;font-weight:800;color:#131C66;margin:0 0 10px">6. Calendario estimado</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5;margin-bottom:10px">
+    <thead>
+      <tr style="background:#131C66;color:#FFFFFF;text-align:left">
+        <th style="padding:10px 12px;font-weight:700">Etapa</th>
+        <th style="padding:10px 12px;font-weight:700">Actividad</th>
+        <th style="padding:10px 12px;font-weight:700">Duración</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">1</td><td style="padding:10px 12px">Recepción de contenido y ajustes al diseño</td><td style="padding:10px 12px">1 semana</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">2</td><td style="padding:10px 12px">Desarrollo y configuración del panel de edición</td><td style="padding:10px 12px">1 semana</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">3</td><td style="padding:10px 12px">Revisión con el cliente (2 rondas de ajustes)</td><td style="padding:10px 12px">3–5 días</td></tr>
+      <tr style="border-bottom:1px solid #E3E8EF"><td style="padding:10px 12px;font-weight:600;color:#131C66">4</td><td style="padding:10px 12px">Publicación en el dominio y capacitación</td><td style="padding:10px 12px">1–2 días</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;line-height:1.6;color:#2B2F45;margin-bottom:28px">El tiempo total es de 2 a 3 semanas a partir de la recepción completa del contenido.</p>
+
+  <h2 style="font-size:20px;font-weight:800;color:#131C66;margin:0 0 10px">7. Lo que necesitamos de CEMIT</h2>
+  <ul style="font-size:14.5px;line-height:1.65;padding-left:20px;margin:0 0 28px;display:flex;flex-direction:column;gap:4px">
+    <li>Logotipo en buena resolución (preferentemente en formato vectorial).</li>
+    <li>Fotografías de instalaciones, recepción y especialistas.</li>
+    <li>Textos institucionales: quiénes somos, a qué se dedican, misión y visión.</li>
+    <li>Nombre, especialidad y una breve descripción de cada especialista.</li>
+    <li>Horarios, dirección, teléfono y número de WhatsApp.</li>
+    <li>Aviso de Privacidad (obligatorio conforme a la Ley Federal de Protección de Datos Personales).</li>
+    <li>Un correo de la clínica para registrar el dominio y las cuentas.</li>
+  </ul>
+
+  <h2 style="font-size:20px;font-weight:800;color:#131C66;margin:0 0 10px">8. No incluye</h2>
+  <p style="font-size:14.5px;line-height:1.65;margin-bottom:28px">Sistema de citas en línea, pagos, expedientes o cualquier función que requiera base de datos; sesión fotográfica profesional; redacción del Aviso de Privacidad; campañas de publicidad pagada. Todo ello puede cotizarse por separado.</p>
+
+  <div style="border-top:1px solid #E3E8EF;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px;color:#2B2F45">
+    <span><strong style="color:#131C66">[Tu nombre / estudio]</strong> · [correo] · [teléfono]</span>
+    <span>Aceptación del cliente: ______________________</span>
+  </div>
+</doc-page>
+</x-dc>
+</body>
+</html>

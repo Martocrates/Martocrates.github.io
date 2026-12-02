@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#FFFFFF;color:#000;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#131C66;text-decoration:none}
+a:hover{color:#2EB7A5}
+h1,h2,h3,p{margin:0}
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);border-bottom:1px solid #E6EAF0">
+  <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px);height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#inicio" style="display:flex;align-items:center;gap:12px;color:#131C66">
+      <div style="width:40px;height:40px;border-radius:11px;background:#131C66;position:relative;flex:none">
+        <div style="position:absolute;left:17px;top:10px;width:6px;height:20px;border-radius:2px;background:#4BD3C0"></div>
+        <div style="position:absolute;left:10px;top:17px;width:20px;height:6px;border-radius:2px;background:#4BD3C0"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;line-height:1.1">
+        <span style="font-weight:800;font-size:20px;letter-spacing:0.04em">CEMIT</span>
+        <span style="font-size:11px;font-weight:500;color:#4B5068">Centro Médico Integral</span>
+      </div>
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:4px">
+        <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="6">
+          <a href="#{{ item.id }}" style="padding:8px 14px;border-radius:8px;font-size:15px;font-weight:{{ item.weight }};color:{{ item.color }};background:{{ item.bg }}" style-hover="background:#F2F5F9">{{ item.label }}</a>
+        </sc-for>
+      </nav>
+    </sc-if>
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="{{ waLink }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;background:#4BD3C0;color:#131C66;font-weight:700;font-size:15px;padding:10px 18px;border-radius:10px" style-hover="background:#2EB7A5;color:#131C66">
+        <img src="https://cdn.simpleicons.org/whatsapp/131C66" alt="" style="width:24px;height:24px;flex:none;display:block">
+        <span>Contáctanos</span>
+      </a>
+      <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-label="Menú" style="width:44px;height:44px;border-radius:10px;border:1px solid #E3E8EF;background:#FFFFFF;color:#131C66;display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;font-feature-settings:'liga'">{{ menuIcon }}</span>
+        </button>
+      </sc-if>
+    </div>
+  </div>
+  <sc-if value="{{ showMobileMenu }}" hint-placeholder-val="{{ false }}">
+    <nav style="display:flex;flex-direction:column;padding:8px clamp(20px,4vw,48px) 20px;border-top:1px solid #E6EAF0;background:#FFFFFF">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="6">
+        <a href="#{{ item.id }}" onClick="{{ closeMenu }}" style="padding:14px 4px;font-size:17px;font-weight:600;color:#131C66;border-bottom:1px solid #F0F2F6">{{ item.label }}</a>
+      </sc-for>
+    </nav>
+  </sc-if>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="inicio" data-screen-label="Inicio" style="max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,4vw,48px) clamp(64px,8vw,112px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
+      <div style="display:flex;flex-direction:column;gap:28px">
+        <div style="display:flex;align-items:center;gap:10px;color:#2EB7A5;font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase">
+          <span style="width:28px;height:2px;background:#4BD3C0"></span>CEMIT · Centro Médico Integral
+        </div>
+        <h1 style="font-size:clamp(38px,5.2vw,64px);line-height:1.05;letter-spacing:-0.025em;font-weight:800;color:#131C66;text-wrap:balance">Atención integral para tu salud, con cercanía y confianza.</h1>
+        <p style="font-size:clamp(17px,1.4vw,19px);line-height:1.6;color:#2B2F45;max-width:520px;text-wrap:pretty">Medicina general, fisioterapia, psicología, nutrición y enfermería en un mismo lugar. Un equipo multidisciplinario que te acompaña en cada etapa de tu cuidado.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a href="#servicios" style="display:flex;align-items:center;gap:10px;background:#131C66;color:#FFFFFF;font-weight:700;font-size:16px;padding:16px 24px;border-radius:12px" style-hover="background:#0C1250;color:#FFFFFF">Conoce nuestros servicios<span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-feature-settings:'liga'">arrow_downward</span></a>
+          <a href="{{ waLink }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;background:#FFFFFF;color:#131C66;border:1.5px solid #4BD3C0;font-weight:700;font-size:16px;padding:16px 24px;border-radius:12px" style-hover="background:#E8F8F5;color:#131C66"><img src="https://cdn.simpleicons.org/whatsapp/2EB7A5" alt="" style="width:26px;height:26px;flex:none;display:block">Contáctanos por WhatsApp</a>
+        </div>
+      </div>
+      <div style="position:relative">
+        <div style="aspect-ratio:5/5.4;max-height:600px;width:100%"><image-slot id="hero" shape="rounded" radius="24" placeholder="Foto: médica atendiendo a paciente" style="width:100%;height:100%"></image-slot></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conócenos -->
+  <section id="conocenos" data-screen-label="Conócenos" style="background:#F5F8FB">
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,112px) clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:48px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:680px">
+        <span style="color:#2EB7A5;font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase">Conócenos</span>
+        <h2 style="font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:800;color:#131C66;text-wrap:balance">Un centro médico pensado para las personas.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px">
+        <div style="background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid #E6EAF0">
+          <span style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;font-feature-settings:'liga';color:#2EB7A5">diversity_1</span>
+          <h3 style="font-size:20px;font-weight:700;color:#131C66">¿Quiénes somos?</h3>
+          <p style="font-size:15px;line-height:1.6;color:#2B2F45">[Texto provisional] Breve presentación de CEMIT: origen, equipo y compromiso con la comunidad.</p>
+        </div>
+        <div style="background:#FFFFFF;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;border:1px solid #E6EAF0">
+          <span style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;font-feature-settings:'liga';color:#2EB7A5">medical_services</span>
+          <h3 style="font-size:20px;font-weight:700;color:#131C66">¿A qué nos dedicamos?</h3>
+          <p style="font-size:15px;line-height:1.6;color:#2B2F45">[Texto provisional] Descripción de la atención integral que ofrece el centro y a quién está dirigida.</p>
+        </div>
+        <div style="background:#131C66;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;font-feature-settings:'liga';color:#4BD3C0">flag</span>
+          <h3 style="font-size:20px;font-weight:700;color:#FFFFFF">Nuestra misión</h3>
+          <p style="font-size:15px;line-height:1.6;color:#FFFFFF">[Texto provisional] Declaración de misión institucional de CEMIT, por sustituir.</p>
+        </div>
+        <div style="background:#131C66;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;font-feature-settings:'liga';color:#4BD3C0">visibility</span>
+          <h3 style="font-size:20px;font-weight:700;color:#FFFFFF">Nuestra visión</h3>
+          <p style="font-size:15px;line-height:1.6;color:#FFFFFF">[Texto provisional] Declaración de visión institucional de CEMIT, por sustituir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" data-screen-label="Servicios" style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,112px) clamp(20px,4vw,48px) 48px;display:flex;flex-direction:column;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:680px">
+      <span style="color:#2EB7A5;font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase">Nuestros servicios</span>
+      <h2 style="font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:800;color:#131C66;text-wrap:balance">Cinco áreas de atención, un mismo equipo.</h2>
+      <p style="font-size:17px;line-height:1.6;color:#2B2F45">Elige un servicio para conocer a sus especialistas.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px">
+      <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+        <a href="#esp-{{ s.id }}" style="display:flex;flex-direction:column;background:#FFFFFF;border:1px solid #E6EAF0;border-radius:18px;overflow:hidden;color:#000;transition:box-shadow .2s, transform .2s" style-hover="box-shadow:0 10px 30px rgba(19,28,102,0.09);transform:translateY(-2px);color:#000">
+          <div style="aspect-ratio:4/3;position:relative"><image-slot id="svc-{{ s.id }}" shape="rect" placeholder="Foto: {{ s.photo }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+          <div style="padding:22px;display:flex;flex-direction:column;gap:12px;flex:1">
+            <div style="width:44px;height:44px;border-radius:12px;background:#E8F8F5;display:flex;align-items:center;justify-content:center;margin-top:-44px;border:3px solid #FFFFFF;box-sizing:content-box">
+              <span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;font-feature-settings:'liga';color:#2EB7A5">{{ s.icon }}</span>
+            </div>
+            <h3 style="font-size:19px;font-weight:700;color:#131C66">{{ s.name }}</h3>
+            <p style="font-size:14.5px;line-height:1.55;color:#2B2F45;flex:1">{{ s.desc }}</p>
+            <span style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:#131C66;padding-top:6px">Ver especialistas<span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;font-feature-settings:'liga';color:#2EB7A5">arrow_downward</span></span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Especialistas -->
+  <section data-screen-label="Especialistas" style="max-width:1240px;margin:0 auto;padding:24px clamp(20px,4vw,48px) clamp(64px,8vw,112px);display:flex;flex-direction:column">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="5">
+      <div id="esp-{{ s.id }}" style="padding:40px 0;border-top:1px solid #E6EAF0;display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:14px">
+            <div style="width:48px;height:48px;border-radius:14px;background:#131C66;display:flex;align-items:center;justify-content:center">
+              <span style="font-family:'Material Symbols Rounded';font-size:26px;line-height:1;font-feature-settings:'liga';color:#4BD3C0">{{ s.icon }}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:13px;font-weight:600;color:#2EB7A5;letter-spacing:0.08em;text-transform:uppercase">Especialistas</span>
+              <h3 style="font-size:clamp(22px,2.4vw,28px);font-weight:800;color:#131C66;letter-spacing:-0.01em">{{ s.name }}</h3>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ s.prev }}" aria-label="Anterior" style="width:48px;height:48px;border-radius:12px;border:1px solid #DDE3EA;background:#FFFFFF;color:#131C66;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#131C66;color:#FFFFFF;border-color:#131C66"><span style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;font-feature-settings:'liga'">arrow_back</span></button>
+            <button onClick="{{ s.next }}" aria-label="Siguiente" style="width:48px;height:48px;border-radius:12px;border:1px solid #DDE3EA;background:#FFFFFF;color:#131C66;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#131C66;color:#FFFFFF;border-color:#131C66"><span style="font-family:'Material Symbols Rounded';font-size:22px;line-height:1;font-feature-settings:'liga'">arrow_forward</span></button>
+          </div>
+        </div>
+        <div id="track-{{ s.id }}" style="display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px">
+          <sc-for list="{{ s.doctors }}" as="d" hint-placeholder-count="2">
+            <div style="flex:0 0 auto;width:min(300px,78vw);scroll-snap-align:start;border:1px solid #E6EAF0;border-radius:18px;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column">
+              <div style="aspect-ratio:1/1;background:repeating-linear-gradient(135deg,#EEF3F7 0 10px,#E7EEF3 10px 20px);position:relative;display:flex;align-items:center;justify-content:center">
+                <image-slot id="{{ d.slot }}" shape="rect" placeholder="Foto: {{ d.name }}" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+                <span style="position:absolute;right:12px;top:12px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#131C66;background:#FFFFFF;padding:5px 9px;border-radius:999px;border:1px dashed #131C66;pointer-events:none">Provisional</span>
+              </div>
+              <div style="padding:20px;display:flex;flex-direction:column;gap:8px">
+                <h4 style="margin:0;font-size:18px;font-weight:700;color:#131C66">{{ d.name }}</h4>
+                <span style="font-size:14px;font-weight:600;color:#2EB7A5">{{ d.role }}</span>
+                <p style="font-size:14.5px;line-height:1.55;color:#2B2F45">{{ d.bio }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- Recepción -->
+  <section id="recepcion" data-screen-label="Recepción" style="background:#F5F8FB">
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,112px) clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(32px,5vw,64px);align-items:stretch">
+      <div style="min-height:420px;position:relative"><image-slot id="recepcion" shape="rounded" radius="24" placeholder="Foto: área de recepción / instalaciones" style="position:absolute;inset:0;width:100%;height:100%"></image-slot></div>
+      <div style="display:flex;flex-direction:column;gap:28px;justify-content:center">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span style="color:#2EB7A5;font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase">Recepción</span>
+          <h2 style="font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:800;color:#131C66;text-wrap:balance">Te recibimos y te orientamos.</h2>
+          <p style="font-size:17px;line-height:1.6;color:#2B2F45;text-wrap:pretty">Nuestro equipo de recepción te ayuda a agendar tu cita, resolver dudas y canalizarte con el especialista adecuado.</p>
+        </div>
+        <div style="background:#FFFFFF;border-radius:18px;border:1px solid #E6EAF0;display:flex;flex-direction:column">
+          <div style="display:flex;gap:16px;padding:22px 24px;border-bottom:1px solid #EEF1F5">
+            <span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;font-feature-settings:'liga';color:#2EB7A5">schedule</span>
+            <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+              <span style="font-weight:700;color:#131C66">Horarios de atención</span>
+              <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 24px;font-size:15px;color:#2B2F45">
+                <span>Lunes a viernes</span><span style="font-weight:600;color:#000">00:00 – 00:00 h</span>
+                <span>Sábado</span><span style="font-weight:600;color:#000">00:00 – 00:00 h</span>
+                <span>Domingo</span><span style="font-weight:600;color:#000">[Por definir]</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;padding:22px 24px;border-bottom:1px solid #EEF1F5">
+            <span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;font-feature-settings:'liga';color:#2EB7A5">location_on</span>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span style="font-weight:700;color:#131C66">Dirección</span>
+              <span style="font-size:15px;color:#2B2F45;line-height:1.5">[Calle y número], [Colonia], [Ciudad], C.P. [00000]</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;padding:22px 24px">
+            <span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;font-feature-settings:'liga';color:#2EB7A5">call</span>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span style="font-weight:700;color:#131C66">Teléfono</span>
+              <span style="font-size:15px;color:#2B2F45">{{ phoneDisplay }}</span>
+            </div>
+          </div>
+        </div>
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:#4BD3C0;color:#131C66;font-weight:700;font-size:16px;padding:16px 24px;border-radius:12px" style-hover="background:#2EB7A5;color:#131C66"><img src="https://cdn.simpleicons.org/whatsapp/131C66" alt="" style="width:26px;height:26px;flex:none;display:block">Escribir a recepción por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" data-screen-label="Contacto" style="padding:0 clamp(20px,4vw,48px) clamp(64px,8vw,112px)">
+    <div style="max-width:1240px;margin:0 auto;background:#131C66;border-radius:28px;padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <span style="color:#4BD3C0;font-weight:700;font-size:14px;letter-spacing:0.12em;text-transform:uppercase">Contacto</span>
+        <h2 style="font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-0.02em;font-weight:800;color:#FFFFFF;text-wrap:balance">Escríbenos, te respondemos por WhatsApp.</h2>
+        <p style="font-size:17px;line-height:1.6;color:#FFFFFF;text-wrap:pretty">Sin formularios ni registros. Toca el botón y abre una conversación directa con nuestro equipo.</p>
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="align-self:flex-start;display:flex;align-items:center;gap:10px;background:#4BD3C0;color:#131C66;font-weight:800;font-size:17px;padding:18px 28px;border-radius:14px" style-hover="background:#FFFFFF;color:#131C66"><img src="https://cdn.simpleicons.org/whatsapp/131C66" alt="" style="width:28px;height:28px;flex:none;display:block">Contáctanos por WhatsApp</a>
+        <span style="font-size:15px;color:#FFFFFF">o llámanos al <strong>{{ phoneDisplay }}</strong></span>
+      </div>
+      <div style="background:#FFFFFF;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:440px;justify-self:end;width:100%">
+        <div style="display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #EEF1F5">
+          <div style="width:40px;height:40px;border-radius:50%;background:#131C66;display:flex;align-items:center;justify-content:center;position:relative">
+            <div style="position:absolute;left:17px;top:11px;width:6px;height:18px;border-radius:2px;background:#4BD3C0"></div>
+            <div style="position:absolute;left:11px;top:17px;width:18px;height:6px;border-radius:2px;background:#4BD3C0"></div>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <span style="font-weight:700;color:#131C66;font-size:15px">CEMIT</span>
+            <span style="font-size:12.5px;color:#4B5068">Mensaje preparado</span>
+          </div>
+        </div>
+        <div style="background:#E8F8F5;border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:15px;line-height:1.55;color:#000">{{ waMessage }}</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="background:#0E1550;color:#FFFFFF">
+  <div style="max-width:1240px;margin:0 auto;padding:64px clamp(20px,4vw,48px) 32px;display:flex;flex-direction:column;gap:48px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:40px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:40px;height:40px;border-radius:11px;background:#FFFFFF;position:relative;flex:none">
+            <div style="position:absolute;left:17px;top:10px;width:6px;height:20px;border-radius:2px;background:#2EB7A5"></div>
+            <div style="position:absolute;left:10px;top:17px;width:20px;height:6px;border-radius:2px;background:#2EB7A5"></div>
+          </div>
+          <span style="font-weight:800;font-size:20px;letter-spacing:0.04em">CEMIT</span>
+        </div>
+        <p style="font-size:14.5px;line-height:1.6;color:#FFFFFF">Centro Médico Integral. Atención multidisciplinaria con cercanía y confianza.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#4BD3C0">Enlaces</span>
+        <a href="#inicio" style="color:#FFFFFF;font-size:15px" style-hover="color:#4BD3C0">Inicio</a>
+        <a href="#conocenos" style="color:#FFFFFF;font-size:15px" style-hover="color:#4BD3C0">Conócenos</a>
+        <a href="#servicios" style="color:#FFFFFF;font-size:15px" style-hover="color:#4BD3C0">Servicios</a>
+        <a href="#recepcion" style="color:#FFFFFF;font-size:15px" style-hover="color:#4BD3C0">Recepción</a>
+        <a href="#contacto" style="color:#FFFFFF;font-size:15px" style-hover="color:#4BD3C0">Contacto</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#4BD3C0">Contacto</span>
+        <span style="font-size:15px">{{ phoneDisplay }}</span>
+        <span style="font-size:15px;line-height:1.5">[Calle y número], [Colonia], [Ciudad], C.P. [00000]</span>
+        <a href="{{ waLink }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;color:#4BD3C0;font-weight:700;font-size:15px" style-hover="color:#FFFFFF"><img src="https://cdn.simpleicons.org/whatsapp/4BD3C0" alt="" style="width:24px;height:24px;flex:none;display:block">WhatsApp</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#4BD3C0">Privacidad</span>
+        <a href="Aviso%20de%20Privacidad.dc.html" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:12px;border:1px solid #4BD3C0;color:#FFFFFF;font-weight:600;font-size:15px;line-height:1.4" style-hover="background:#4BD3C0;color:#131C66">Consulta aquí nuestro Aviso de Privacidad<span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-feature-settings:'liga'">arrow_outward</span></a>
+      </div>
+    </div>
+    <div style="border-top:1px solid #2A3275;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#FFFFFF">
+      <span>© 2026 CEMIT · Centro Médico Integral. Todos los derechos reservados.</span>
+      <span>Información y especialistas de demostración.</span>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ showFloat }}" hint-placeholder-val="{{ true }}">
+  <a href="{{ waLink }}" target="_blank" rel="noopener" aria-label="Contáctanos por WhatsApp" style="position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#4BD3C0;color:#131C66;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(19,28,102,0.22)" style-hover="background:#2EB7A5;color:#131C66"><img src="https://cdn.simpleicons.org/whatsapp/131C66" alt="" style="width:34px;height:34px;flex:none;display:block"></a>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5215500000000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;phoneDisplay&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;+52 (00) 0000 0000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contacto&quot;},&quot;showFloatingWhatsApp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Contacto&quot;}}">
+const MSG = 'Hola, somos el equipo médico de CEMIT. Nos gustaría brindarte información sobre nuestros servicios y la disponibilidad de nuestros especialistas. ¿En qué podemos ayudarte?';
+const NAV = [['inicio','Inicio'],['conocenos','Conócenos'],['servicios','Servicios'],['recepcion','Recepción'],['contacto','Contacto']];
+const SERVICES = [
+  { id:'medicina', name:'Medicina general', icon:'stethoscope', photo:'consulta médica', desc:'Consulta, diagnóstico y seguimiento de tu salud y la de tu familia.', doctors:[
+    ['Dra. Laura Méndez','Médica general','Atención preventiva y control de padecimientos crónicos.',true],
+    ['Dr. Carlos Ríos','Médico general','Consulta de primer contacto para adultos y adolescentes.',false]]},
+  { id:'fisioterapia', name:'Fisioterapia y rehabilitación', icon:'physical_therapy', photo:'sesión de fisioterapia', desc:'Recuperación de lesiones, movilidad y manejo del dolor.', doctors:[
+    ['Lic. Daniel Ortega','Fisioterapeuta','Rehabilitación musculoesquelética y deportiva.',true],
+    ['Lic. Sofía Herrera','Fisioterapeuta','Terapia postoperatoria y recuperación funcional.',true],
+    ['Lic. Andrés Vega','Rehabilitación','Programas de ejercicio terapéutico personalizado.',false]]},
+  { id:'psicologia', name:'Psicología', icon:'psychology', photo:'sesión de psicología', desc:'Acompañamiento emocional para niños, adolescentes y adultos.', doctors:[
+    ['Psic. Mariana Luna','Psicóloga clínica','Terapia individual para manejo de ansiedad y estrés.',true],
+    ['Psic. Jorge Salas','Psicólogo','Orientación familiar y acompañamiento a adolescentes.',false]]},
+  { id:'nutricion', name:'Nutrición', icon:'nutrition', photo:'consulta de nutrición', desc:'Planes de alimentación adaptados a tus objetivos y necesidades.', doctors:[
+    ['Nut. Valeria Campos','Nutrióloga','Planes de alimentación y control de peso.',false],
+    ['Nut. Ricardo Peña','Nutriólogo','Nutrición para padecimientos metabólicos.',true]]},
+  { id:'enfermeria', name:'Enfermería', icon:'vaccines', photo:'atención de enfermería', desc:'Curaciones, aplicación de medicamentos y toma de signos vitales.', doctors:[
+    ['Enf. Paola Núñez','Enfermera','Curaciones, inyecciones y cuidados generales.',true],
+    ['Enf. Luis Cárdenas','Enfermero','Toma de signos vitales y apoyo en consulta.',true],
+    ['Enf. Gabriela Torres','Enfermera','Seguimiento a pacientes y aplicación de medicamentos.',false]]}
+];
+const initials = n => n.replace(/^(Dra?|Lic|Psic|Nut|Enf)\.\s*/,'').split(' ').map(w=>w[0]).slice(0,2).join('');
+
+class Component extends DCLogic {
+  state = { menuOpen:false, w: window.innerWidth, active:'inicio', filter:'todos', updated:new Date() };
+  componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    this.onScroll = () => {
+      let cur = 'inicio';
+      for (const [id] of NAV) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 120) cur = id; }
+      if (cur !== this.state.active) this.setState({ active: cur });
+    };
+    window.addEventListener('resize', this.onResize);
+    window.addEventListener('scroll', this.onScroll, { passive:true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('scroll', this.onScroll);
+  }
+  scroll(id, dir) {
+    const el = document.getElementById('track-' + id);
+    if (el) el.scrollBy({ left: dir * 320, behavior:'smooth' });
+  }
+  renderVals() {
+    const num = (this.props.whatsappNumber ?? '5215500000000').replace(/\D/g,'');
+    const isMobile = this.state.w < 960;
+    const services = SERVICES.map(s => ({
+      ...s,
+      prev: () => this.scroll(s.id, -1),
+      next: () => this.scroll(s.id, 1),
+      doctors: s.doctors.map(([name, role, bio, available], i) => ({ name, role, bio, available, initials: initials(name), slot: 'doc-' + s.id + '-' + i }))
+    }));
+    const all = services.flatMap(s => s.doctors.map(d => ({ ...d, service: s.name })));
+    const f = this.state.filter;
+    const log = all.filter(d => f === 'todos' || d.available).map(d => ({
+      ...d,
+      status: d.available ? 'Disponible' : 'No disponible',
+      dot: d.available ? '#2EB7A5' : '#A3A9B6',
+      statusColor: d.available ? '#13756A' : '#5B6070',
+      pillBg: d.available ? '#E3F7F3' : '#F0F1F4',
+      opacity: d.available ? 1 : 0.85
+    }));
+    const filters = [['todos','Todos'],['disponibles','Solo disponibles']].map(([id,label]) => {
+      const on = f === id;
+      return { label, bg: on ? '#FFFFFF' : 'transparent', color: on ? '#131C66' : '#4B5068', shadow: on ? '0 1px 3px rgba(19,28,102,0.12)' : 'none', select: () => this.setState({ filter:id }) };
+    });
+    const view = this.props.bitacoraView ?? 'tarjetas';
+    return {
+      waLink: `https://wa.me/${num}?text=${encodeURIComponent(MSG)}`,
+      waMessage: MSG,
+      phoneDisplay: this.props.phoneDisplay ?? '+52 (00) 0000 0000',
+      isMobile, isDesktop: !isMobile,
+      showMobileMenu: isMobile && this.state.menuOpen,
+      menuIcon: this.state.menuOpen ? 'close' : 'menu',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen:false }),
+      navItems: NAV.map(([id,label]) => {
+        const on = this.state.active === id;
+        return { id, label, color: on ? '#131C66' : '#2B2F45', weight: on ? 700 : 500, bg: on ? '#E8F8F5' : 'transparent' };
+      }),
+      services,
+      availableCount: all.filter(d => d.available).length,
+      log, filters,
+      viewCards: view === 'tarjetas', viewTable: view === 'tabla',
+      updatedLabel: new Intl.DateTimeFormat('es-MX', { dateStyle:'long', timeStyle:'short' }).format(this.state.updated) + ' h',
+      showFloat: this.props.showFloatingWhatsApp ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>
